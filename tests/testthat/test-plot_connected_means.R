@@ -1,4 +1,4 @@
-mean_lines_data <- function() {
+connected_means_data <- function() {
   d <- expand.grid(x = c(10, 1, 2), subject = 1:4,
                    task = factor(c("B", "A"), levels = c("B", "A")),
                    session = factor(c("late", "early"), levels = c("late", "early")))
@@ -7,8 +7,8 @@ mean_lines_data <- function() {
 }
 
 test_that("numeric x values are equally spaced in increasing order", {
-  d <- mean_lines_data()
-  p <- plot_mean_lines(d, "x", "y", error = "none")
+  d <- connected_means_data()
+  p <- plot_connected_means(d, "x", "y", error = "none")
   built <- ggplot2::ggplot_build(p)
   expect_identical(built$layout$panel_params[[1]]$x$get_labels(), c("1", "2", "10"))
   expect_equal(as.numeric(built$data[[1]]$x), 1:3)
@@ -20,10 +20,10 @@ test_that("numeric x values are equally spaced in increasing order", {
 })
 
 test_that("factor order and missing x combinations determine connections", {
-  d <- mean_lines_data()
+  d <- connected_means_data()
   d$x <- factor(d$x, levels = c(10, 2, 1))
   d <- d[!(d$task == "A" & d$x == 2), ]
-  p <- plot_mean_lines(d, "x", "y", group = "task", error = "none")
+  p <- plot_connected_means(d, "x", "y", group = "task", error = "none")
   built <- ggplot2::ggplot_build(p)
   expect_identical(built$layout$panel_params[[1]]$x$get_labels(), c("10", "2", "1"))
   expect_equal(sort(as.integer(table(built$data[[1]]$group))), c(2L, 3L))
@@ -36,8 +36,8 @@ test_that("factor order and missing x combinations determine connections", {
 })
 
 test_that("each group and subgroup has its own line through the mean points", {
-  d <- mean_lines_data()
-  p <- plot_mean_lines(d, "x", "y", group = "task", subgroup = "session",
+  d <- connected_means_data()
+  p <- plot_connected_means(d, "x", "y", group = "task", subgroup = "session",
                        palette = "blue_yellow_2", error = "sd")
   built <- ggplot2::ggplot_build(p)
   line <- built$data[[1]]
@@ -60,13 +60,13 @@ test_that("each group and subgroup has its own line through the mean points", {
 test_that("uncertainty and individual-dot controls match mean plots", {
   d <- data.frame(x = rep(c(1, 2), each = 4), y = 1:8)
   for (error in c("se", "sd", "ci")) {
-    p <- plot_mean_lines(d, "x", "y", error = error)
+    p <- plot_connected_means(d, "x", "y", error = error)
     interval <- ggplot2::layer_data(p, 2)
     half_width <- switch(error, se = stats::sd(1:4) / 2, sd = stats::sd(1:4),
                          ci = stats::qt(.975, 3) * stats::sd(1:4) / 2)
     expect_equal(interval$ymax - interval$y, rep(half_width, 2))
   }
-  p <- plot_mean_lines(d, "x", "y", error = "none", show_points = TRUE,
+  p <- plot_connected_means(d, "x", "y", error = "none", show_points = TRUE,
                        point_style = list(size = 2, alpha = .3))
   expect_length(p$layers, 3)
   dots <- ggplot2::layer_data(p, 2)
@@ -76,8 +76,8 @@ test_that("uncertainty and individual-dot controls match mean plots", {
 })
 
 test_that("facets summarize independently and retain matching line endpoints", {
-  d <- mean_lines_data()
-  p <- plot_mean_lines(d, "x", "y", group = "task") + ggplot2::facet_wrap(~session)
+  d <- connected_means_data()
+  p <- plot_connected_means(d, "x", "y", group = "task") + ggplot2::facet_wrap(~session)
   built <- ggplot2::ggplot_build(p)
   line <- built$data[[1]]
   point <- built$data[[3]]

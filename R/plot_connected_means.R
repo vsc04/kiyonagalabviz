@@ -22,9 +22,9 @@
 #' d <- expand.grid(subject = 1:6, time = c(0, 2, 5),
 #'                  task = c("A", "B"), session = c("first", "second"))
 #' d$value <- with(d, time + subject / 3 + (task == "B") + (session == "second"))
-#' plot_mean_lines(d, "time", "value", group = "task", subgroup = "session",
+#' plot_connected_means(d, "time", "value", group = "task", subgroup = "session",
 #'                 palette = "blue_yellow_2", error = "ci")
-plot_mean_lines <- function(data, x, y, group = NULL,
+plot_connected_means <- function(data, x, y, group = NULL,
                             error = c("se", "sd", "ci", "none"),
                             show_points = FALSE, palette = "accent", point_size = 1.5,
                             linewidth = 0.5, dodge_width = 0.8, jitter_width = 0.4,
