@@ -64,6 +64,7 @@ add layers, labels and scales with `+`.
 | `plot_lines()` | Mean lines; optional `rolling_window` and `subject` averaging | `timecourse` |
 | `plot_bars()` | Mean bars, error bars and individual dots | `bars` |
 | `plot_means()` | Mean points, error bars; optional dots and `mean_line` | `scatter` |
+| `plot_mean_lines()` | Mean points and error bars connected across discrete x values per group/subgroup | `scatter` |
 | `plot_boxplots()` | Median, IQR, 1.5 IQR whiskers and individual dots | `distribution` |
 | `plot_paired()` | Each subject's means connected across conditions | `scatter` |
 | `plot_scatter()` | One point per row; optional linear fit per group (`fit = TRUE`) | `scatter` |
@@ -95,6 +96,20 @@ plot_heatmap(map, "x", "y", "value", palette = "blue_red_continuous",
 ```
 
 ![Heatmap examples](man/figures/heatmaps.svg)
+
+`plot_mean_lines()` uses the same point and error-bar style as `plot_means()`.
+Each group/subgroup has its own connecting line. Numeric x values are ordered
+from low to high and spaced equally; use a factor to set a custom order.
+Lines join observed means without fitting or smoothing. `error`, `show_points`,
+`point_preset`, `point_style` and `legend` work as in `plot_means()`.
+
+```r
+d <- expand.grid(subject = 1:6, time = c(0, 2, 5),
+                 task = c("A", "B"), session = c("first", "second"))
+d$value <- with(d, time + subject / 3 + (task == "B") + (session == "second"))
+plot_mean_lines(d, "time", "value", group = "task", subgroup = "session",
+                palette = "blue_yellow_2", error = "ci")
+```
 
 ## Colours
 
