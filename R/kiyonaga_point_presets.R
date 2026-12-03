@@ -1,7 +1,7 @@
 #' Individual-dot styles for lab figures
 #'
 #' A named list of styles for `point_preset` in [plot_bars()], [plot_means()]
-#' and [plot_boxplots()], and in [plot_scatter()]. `point_style` overrides
+#' and [plot_boxplots()], and in [plot_scatter()] and [plot_raincloud()]. `point_style` overrides
 #' individual preset settings.
 #'
 #' - `charite`: the original package style, white-filled circles with dark grey outlines.
@@ -9,7 +9,7 @@
 #' - `colour_outlined` (scatterplot default): group-coloured circles with grey outlines,
 #'   following Yang et al. (2026), Fig. 1D.
 #' - `grey_small`: small, faint grey dots, following Dong et al. (2026), Fig. 1D-F.
-#' - `colour_filled`: solid dots using mapped group colours, size 1, alpha 0.6.
+#' - `colour_filled` (raincloud default): solid dots using mapped group colours, size 1, alpha 0.6.
 #' - `colour_small`: small solid dots using mapped group
 #'   colours, size 0.5, alpha 0.4.
 #'

@@ -7,6 +7,7 @@
 #'
 #' - `bars`: bars, mean points or boxes, reference ratio 1.55 for two positions.
 #' - `bars_tall`: taller bars, mean points or boxes, ratio 3.08 for two positions.
+#' - `raincloud`: 1.5 times the bar column width, ratio `3.10 / (1.5 * n_bars)`.
 #' - `timecourse`: ratio 0.68.
 #' - `scatter`: ratio 0.92.
 #' - `distribution`, `heatmap`: square panels, ratio 1.
@@ -23,6 +24,8 @@
 #' combinations with finite outcomes, rather than observations or unused levels.
 #' At export, facet panels share the ratio based on the largest number of
 #' displayed bars, means or boxes in any panel. Supply `n_bars` to override counting.
+#' [plot_raincloud()] uses the same column counting, with `3.10 / (1.5 * n_bars)`
+#' to allocate 1.5 times the width per column at the same panel height.
 #'
 #' Use a plot-type `preset` with [theme_kiyonaga()], [plot_bars()] or
 #' [plot_timecourse()], then select the complete figure size with the `layout`
@@ -42,6 +45,7 @@
 kiyonaga_plot_presets <- list(
   bars = list(size_type = "ratio", aspect_ratio = 1.55, reference_bars = 2),
   bars_tall = list(size_type = "ratio", aspect_ratio = 3.08, reference_bars = 2),
+  raincloud = list(size_type = "ratio", aspect_ratio = 1.55 / 1.5, reference_bars = 2),
   timecourse = list(size_type = "ratio", aspect_ratio = 0.68),
   scatter = list(size_type = "ratio", aspect_ratio = 0.92),
   distribution = list(size_type = "ratio", aspect_ratio = 1),

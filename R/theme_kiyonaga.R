@@ -32,7 +32,8 @@
 #'   `"tiny"` select 14 pt and 6 pt text. Explicit `font_size` and
 #'   `aspect_ratio` override preset defaults. Export size comes from
 #'   [nice_save()]'s `layout`, rather than from the plot-type preset.
-#' @param n_bars Bar count for `preset = "bars"` or `"bars_tall"`.
+#' @param n_bars Column count for `preset = "bars"`, `"bars_tall"` or
+#'   `"raincloud"`.
 #'   Used only for bar ratios; [plot_bars()] supplies it automatically.
 #'
 #' @return A ggplot2 theme.

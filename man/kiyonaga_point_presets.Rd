@@ -12,7 +12,7 @@ kiyonaga_point_presets
 }
 \description{
 A named list of styles for \code{point_preset} in \code{\link[=plot_bars]{plot_bars()}}, \code{\link[=plot_means]{plot_means()}}
-and \code{\link[=plot_boxplots]{plot_boxplots()}}, and in \code{\link[=plot_scatter]{plot_scatter()}}. \code{point_style} overrides
+and \code{\link[=plot_boxplots]{plot_boxplots()}}, and in \code{\link[=plot_scatter]{plot_scatter()}} and \code{\link[=plot_raincloud]{plot_raincloud()}}. \code{point_style} overrides
 individual preset settings.
 }
 \details{
@@ -22,7 +22,7 @@ individual preset settings.
 \item \code{colour_outlined} (scatterplot default): group-coloured circles with grey outlines,
 following Yang et al. (2026), Fig. 1D.
 \item \code{grey_small}: small, faint grey dots, following Dong et al. (2026), Fig. 1D-F.
-\item \code{colour_filled}: solid dots using mapped group colours, size 1, alpha 0.6.
+\item \code{colour_filled} (raincloud default): solid dots using mapped group colours, size 1, alpha 0.6.
 \item \code{colour_small}: small solid dots using mapped group
 colours, size 0.5, alpha 0.4.
 }

@@ -48,7 +48,8 @@ set only height / width ratio. Whole-figure presets \code{"slides"} and
 \code{aspect_ratio} override preset defaults. Export size comes from
 \code{\link[=nice_save]{nice_save()}}'s \code{layout}, rather than from the plot-type preset.}
 
-\item{n_bars}{Bar count for \code{preset = "bars"} or \code{"bars_tall"}.
+\item{n_bars}{Column count for \code{preset = "bars"}, \code{"bars_tall"} or
+\code{"raincloud"}.
 Used only for bar ratios; \code{\link[=plot_bars]{plot_bars()}} supplies it automatically.}
 
 \item{tick_length}{Positive tick length in points, default 2. Ignored when

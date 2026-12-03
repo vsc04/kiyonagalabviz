@@ -10,6 +10,11 @@ scatter_example <- expand.grid(time = seq(0, 1, length.out = 12),
 scatter_example$value <- with(scatter_example,
   1 + 0.5 * as.integer(task) + time * ifelse(task == "A", 1.2, -0.6) +
     0.2 * sin(seq_len(nrow(scatter_example)) * 1.7))
+set.seed(53)
+raincloud_example <- expand.grid(subject = 1:35, task = c("A", "B"),
+                                  session = c("first", "second"))
+raincloud_example$value <- with(raincloud_example,
+  rnorm(nrow(raincloud_example), sd = .55) + (task == "B") + .4 * (session == "second"))
 plots <- list(
   "Mean bars" = plot_bars(d, "task", "value", group = "task", subgroup = "session",
                            palette = "blue_yellow_2", show_points = FALSE),
@@ -25,6 +30,9 @@ plots <- list(
   "Histogram and density" = plot_histogram(d, "value", group = "task", density = TRUE),
   "Density distributions" = plot_density(d, "value", group = "task"),
   "Boxplots" = plot_boxplots(d[d$time == 0, ], "task", "value", group = "task"),
+  "Rainclouds" = plot_raincloud(raincloud_example, "task", "value", group = "task",
+                                subgroup = "session", palette = "blue_yellow_2") +
+    ggplot2::labs(x = "Task", y = "Value"),
   "Connected subjects" = plot_paired(d, "task", "value", subject = "subject"),
   "Rolling means" = plot_lines(d, "time", "value", subject = "subject", group = "task",
                                 rolling_window = 0.15),

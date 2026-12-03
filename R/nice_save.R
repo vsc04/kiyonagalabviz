@@ -18,7 +18,7 @@
 #' ratio. The selected whole-figure `layout` determines physical panel size
 #' after accounting for axes, legends, margins and facet spacing. Bar presets
 #' adapt to the number of displayed bars, mean points or boxes; faceted plots use the
-#' largest count per panel. Bar, mean-point and boxplot ratios are refreshed
+#' largest count per panel. Bar, mean-point, boxplot and raincloud ratios are refreshed
 #' on export after faceting, unless the ratio or count was explicitly overridden.
 #' Whole-figure presets can also be passed as `preset`, as an alias for `layout`.
 #' An explicit `layout` takes precedence over a whole-figure `preset`.

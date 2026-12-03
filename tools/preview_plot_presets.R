@@ -76,6 +76,14 @@ bar_frames <- lapply(c("bars", "bars_tall"), function(preset) {
   })
 })
 names(bar_frames) <- c("bars", "bars_tall")
+raincloud_frames <- lapply(c(2, 4), function(n) {
+  d <- expand.grid(condition = factor(seq_len(n)), subject = 1:20)
+  d$value <- .1 + .02 * as.integer(d$condition) + .02 * sin(d$subject)
+  p <- plot_raincloud(d, "condition", "value", group = "condition",
+    palette = "sunset", legend = "none") +
+    ggplot2::labs(x = "Condition", y = "Value")
+  ratio_example_frame(p, panel_height)
+})
 ratio_frames <- lapply(preset_examples, ratio_example_frame, panel_height = panel_height)
 # Measure space below each panel so the x axes align even if label heights differ.
 timecourse_row_frames <- ratio_frames[c("timecourse", "scatter")]
@@ -96,8 +104,10 @@ names(layout_frames) <- c("full col", "half col", "tiny", "slides", "full page")
 row_tops <- c(bars = 1)
 row_tops["bars_tall"] <- row_tops["bars"] + 0.8 +
   max(vapply(bar_frames$bars, function(frame) frame$height, numeric(1))) + row_gap
-row_tops["timecourse"] <- row_tops["bars_tall"] + 0.8 +
+row_tops["raincloud"] <- row_tops["bars_tall"] + 0.8 +
   max(vapply(bar_frames$bars_tall, function(frame) frame$height, numeric(1))) + row_gap
+row_tops["timecourse"] <- row_tops["raincloud"] + 0.8 +
+  max(vapply(raincloud_frames, function(frame) frame$height, numeric(1))) + row_gap
 row_tops["distribution"] <- row_tops["timecourse"] + 0.4 +
   timecourse_row_height + row_gap
 layout_heading <- row_tops["distribution"] + 0.4 +
@@ -131,6 +141,18 @@ draw_plot_presets <- function() {
       comparison_frame(frame, left, top + 0.8)
       left <- left + max(frame$width + 0.45, 1.5)
     }
+  }
+  top <- row_tops[["raincloud"]]
+  comparison_label("raincloud: height / width = 3.10 / (1.5 * n_columns)",
+                     .25, top, 11, TRUE)
+  left <- .25
+  for (i in seq_along(raincloud_frames)) {
+    n <- c(2, 4)[i]
+    frame <- raincloud_frames[[i]]
+    comparison_label(sprintf("%d columns | ratio %.3f", n, 3.10 / (1.5 * n)), left, top + .4, 9, TRUE)
+    comparison_label(sprintf("Panel height %.2f in | base 8 pt", panel_height), left, top + .6, 6.5)
+    comparison_frame(frame, left, top + .8)
+    left <- left + frame$width + .45
   }
   positions <- list(timecourse = c(0.25, row_tops[["timecourse"]]),
                       scatter = c(4.4, row_tops[["timecourse"]]),

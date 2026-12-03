@@ -67,6 +67,7 @@ into a gtable with fixed physical panel sizes.
 | `plot_means()` | Mean points, error bars; optional dots and `mean_line` | `bars` |
 | `plot_connected_means()` | Mean points and error bars connected across discrete x values per group/subgroup | `scatter` |
 | `plot_boxplots()` | Median, IQR, 1.5 IQR whiskers and individual dots | `bars` |
+| `plot_raincloud()` | Half densities, narrow boxplots and individual dots | `raincloud` |
 | `plot_paired()` | Each subject's means connected across conditions | `scatter` |
 | `plot_scatter()` | One point per row; optional linear fit per group (`fit = TRUE`) | `scatter` |
 | `plot_predictions()` | Fitted lines with confidence bands and binned means | `scatter` |
@@ -88,6 +89,10 @@ plot_paired(bars, "load", "pupil", subject = "subject")
 plot_lines(sim$timecourse, "time", "pupil", subject = "subject",
            group = "load", rolling_window = 0.1)
 plot_predictions(mtcars, "wt", "mpg", group = "am", bins = 5)
+plot_raincloud(iris, "Species", "Sepal.Length", group = "Species")
+
+references <- data.frame(xintercept = 6, label = "Reference")
+plot_density(iris, "Sepal.Length", group = "Species", references = references)
 
 # Heatmap: one row per x/y cell; group / subgroup become facet rows / columns
 map <- expand.grid(x = -5:5, y = -5:5)
@@ -97,6 +102,12 @@ plot_heatmap(map, "x", "y", "value", palette = "blue_red_continuous",
 ```
 
 ![Heatmap examples](man/figures/heatmaps.svg)
+
+Raincloud dots default to `"colour_filled"`, matching group/subgroup colours.
+For density reference lines, `references` supplies `xintercept` and `label`;
+optional `group` values match distribution colours, while missing groups draw
+shared black lines. See `?plot_raincloud` and `?plot_density` for all options
+and examples.
 
 `plot_connected_means()` uses the same point and error-bar style as `plot_means()`.
 Each group/subgroup has its own connecting line. Numeric x values are ordered
@@ -146,55 +157,6 @@ ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
 ```
 
 `preview_kiyonaga_palettes()` shows all palettes in R.
-
-## Grouped densities and reference lines
-
-![Grouped densities and reference lines](man/figures/density-references.svg)
-
-`plot_density()` accepts observation weights and supplied reference positions.
-Colour identifies the distribution group; line type identifies the reference.
-This example shows two groups with a shared reference and group-specific references:
-
-```r
-set.seed(24)
-d <- expand.grid(observation = 1:100, task = c("A", "B"))
-d$task <- factor(d$task, levels = c("A", "B"))
-d$value <- rnorm(nrow(d), sd = .65) + ifelse(d$task == "A", -.35, .8)
-d$weight <- 1 + d$observation %% 3
-references <- data.frame(
-  xintercept = c(0, -.2, .9),
-  label = c("Probed reward", rep("Mean sibling reward", 2)),
-  group = c(NA, "A", "B"))
-p <- plot_density(d, "value", group = "task", weight = "weight",
-  palette = "skyblue_orange", references = references,
-  reference_linetypes = c("Probed reward" = "dashed", "Mean sibling reward" = "dotted"),
-  group_legend_title = "Task", reference_legend_nrow = 2) +
-  ggplot2::labs(x = "Value", y = "Density")
-figure <- plot_layout(list(p), panel_width = 45, panel_height = 30,
-  legend = "shared", legend_position = "bottom")
-nice_save("densities.pdf", figure)
-nice_save("density-legend.pdf", plot_legend(figure))
-```
-
-- Reference positions are supplied explicitly. Missing `group` draws a shared
-  black line; other values match the curves' group levels. Missing/omitted facet
-  selectors repeat across panels. With subgroups, use combined levels such as
-  `"A / first"`. Factor levels fix colours even when a group is absent.
-- `reference_colour`, `reference_linewidth` and `reference_alpha` set line
-  defaults; optional reference columns `linewidth` and `alpha` override per line.
-  `linetypes = c(A = "solid", B = "dashed")` controls curve styles separately.
-- `group_legend` and `reference_legend` toggle the two guides independently.
-  Their `_title` and `_nrow` arguments set titles and row counts.
-  `legend = "separate"` and `plot_legend()` also work on a single density plot.
-- For custom estimates, use `plot_density(curves, "x", density_y = "density",
-  group = "task")`. Values are drawn unchanged, including `NA` gaps; omit
-  `weight`. Use `fill_alpha = 0` for outlines only.
-- KDE weights are normalised within each group/facet. Automatic bandwidth
-  selection ignores weights; `adjust` changes that bandwidth. Supply precomputed
-  curves for other estimators. Reference lines leave estimation unchanged.
-  Use `plot_zoom()` or coordinate limits for display changes; filtering or scale
-  limits can change estimates and normalisation.
-
 
 ## Brackets, zooms and plot layouts
 
@@ -271,11 +233,13 @@ counts must match within layout rows/columns; fixed coordinate aspect ratios
 must agree with the requested sizes. Zooms and brackets require unflipped
 Cartesian coordinates. See each helper's help page for all arguments.
 
-## Faceting rolling averages
+## Facets
 
 ![Rolling-average facet grid](man/figures/rolling-facets.svg)
 
-Use `facet_grid()` to split one data frame into panels. Column labels appear
+Faceting works with the ggplot objects returned by the plot helpers; the
+example below uses rolling averages. Use `facet_grid()` to split a plot into
+panels by row and column conditions. Column labels appear
 at the top and row labels at the right, without boxes. With `scales = "free"`,
 x ranges are shared within each column and y ranges within each row. Only
 outer axes are drawn, so the panels in a column use one bottom x axis and
@@ -300,7 +264,7 @@ figure <- plot_layout(list(p), panel_width = 35, panel_height = 25,
 nice_save("rolling_facets.pdf", figure)
 ```
 
-Other arrangements use the same rolling-average helper:
+Other arrangements of this example:
 
 | Arrangement | Facet specification | Example |
 |---|---|---|
@@ -325,6 +289,7 @@ control row and column order. Facet sharing is independent of `plot_layout()`'s
 |---|---|
 | `bars` | 3.10 / number of bars, mean points or boxes |
 | `bars_tall` | 6.16 / number of bars, mean points or boxes |
+| `raincloud` | 3.10 / (1.5 × number of raincloud columns) |
 | `timecourse` | 0.68 |
 | `scatter` | 0.92 |
 | `distribution`, `heatmap` | 1 |
@@ -364,7 +329,7 @@ nice_save("means_legend.svg", plot_legend(p))
 |---|---|---|---|
 | `"grey_filled"` (bars, means, boxplots default) | Solid grey | 1 | 0.6 |
 | `"colour_outlined"` (scatter default) | Group colour, grey outline | 1.5 | 0.8 |
-| `"colour_filled"` | Solid group colour | 1 | 0.6 |
+| `"colour_filled"` (raincloud default) | Solid group colour | 1 | 0.6 |
 | `"grey_small"` | Small, faint grey | 0.5 | 0.4 |
 | `"colour_small"` | Small, faint group colour | 0.5 | 0.4 |
 | `"charite"` | White fill, dark grey outline | 1 | 0.8 |

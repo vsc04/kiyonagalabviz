@@ -1,11 +1,11 @@
 test_that("plot presets contain ratios and no paper-specific size or font settings", {
-  ratios <- c(bars = 1.55, bars_tall = 3.08, timecourse = 0.68,
+  ratios <- c(bars = 1.55, bars_tall = 3.08, raincloud = 1.55 / 1.5, timecourse = 0.68,
                scatter = 0.92, distribution = 1, heatmap = 1)
   for (name in names(ratios)) {
     preset <- kiyonaga_plot_presets[[name]]
     expect_equal(preset$size_type, "ratio")
     expect_equal(preset$aspect_ratio, unname(ratios[[name]]))
-    expect_setequal(names(preset), if (name %in% c("bars", "bars_tall")) {
+    expect_setequal(names(preset), if (name %in% c("bars", "bars_tall", "raincloud")) {
       c("size_type", "aspect_ratio", "reference_bars")
     } else c("size_type", "aspect_ratio"))
     th <- theme_kiyonaga(preset = name)

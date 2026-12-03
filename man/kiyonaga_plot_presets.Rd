@@ -5,7 +5,7 @@
 \alias{kiyonaga_plot_presets}
 \title{Plot aspect ratios and whole-figure export presets}
 \format{
-An object of class \code{list} of length 11.
+An object of class \code{list} of length 12.
 }
 \usage{
 kiyonaga_plot_presets
@@ -20,6 +20,7 @@ physical dimensions or font sizes. Whole-figure entries have
 \itemize{
 \item \code{bars}: bars, mean points or boxes, reference ratio 1.55 for two positions.
 \item \code{bars_tall}: taller bars, mean points or boxes, ratio 3.08 for two positions.
+\item \code{raincloud}: 1.5 times the bar column width, ratio \code{3.10 / (1.5 * n_bars)}.
 \item \code{timecourse}: ratio 0.68.
 \item \code{scatter}: ratio 0.92.
 \item \code{distribution}, \code{heatmap}: square panels, ratio 1.
@@ -36,6 +37,8 @@ panel at the same export width. \code{\link[=plot_bars]{plot_bars()}}, \code{\li
 combinations with finite outcomes, rather than observations or unused levels.
 At export, facet panels share the ratio based on the largest number of
 displayed bars, means or boxes in any panel. Supply \code{n_bars} to override counting.
+\code{\link[=plot_raincloud]{plot_raincloud()}} uses the same column counting, with \code{3.10 / (1.5 * n_bars)}
+to allocate 1.5 times the width per column at the same panel height.
 
 Use a plot-type \code{preset} with \code{\link[=theme_kiyonaga]{theme_kiyonaga()}}, \code{\link[=plot_bars]{plot_bars()}} or
 \code{\link[=plot_timecourse]{plot_timecourse()}}, then select the complete figure size with the \code{layout}
