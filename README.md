@@ -64,7 +64,7 @@ into a gtable with fixed physical panel sizes.
 | `plot_timecourse()` | Mean lines with error ribbons; optional shaded `window` | `timecourse` |
 | `plot_lines()` | Mean lines; optional `rolling_window` and `subject` averaging | `timecourse` |
 | `plot_bars()` | Mean bars, error bars and individual dots | `bars` |
-| `plot_means()` | Mean points, error bars; optional dots and `mean_line` | `scatter` |
+| `plot_means()` | Mean points, error bars; optional dots and `mean_line` | `bars` |
 | `plot_connected_means()` | Mean points and error bars connected across discrete x values per group/subgroup | `scatter` |
 | `plot_boxplots()` | Median, IQR, 1.5 IQR whiskers and individual dots | `distribution` |
 | `plot_paired()` | Each subject's means connected across conditions | `scatter` |
@@ -323,8 +323,8 @@ control row and column order. Facet sharing is independent of `plot_layout()`'s
 
 | `preset` | Panel height / width |
 |---|---|
-| `bars` | 3.10 / number of bars |
-| `bars_tall` | 6.16 / number of bars |
+| `bars` | 3.10 / number of bars or mean points |
+| `bars_tall` | 6.16 / number of bars or mean points |
 | `timecourse` | 0.68 |
 | `scatter` | 0.92 |
 | `distribution`, `heatmap` | 1 |
@@ -336,6 +336,10 @@ control row and column order. Facet sharing is independent of `plot_layout()`'s
 | `"full page"` | 7.2 wide | Plot's own (8 pt) |
 | `"tiny"` | 1.0 wide | 6 pt |
 | `"slides"` | 4.4 high | 14 pt |
+
+`plot_means()` uses `preset = "bars"` by default; choose `"bars_tall"` for a taller
+panel. Count means across x/group/subgroup combinations, excluding individual
+dots. `nice_save()` uses the largest count per facet panel; `n_bars` overrides it.
 
 - The other dimension follows from the panel ratio.
 - Tick and legend labels are 85% of the base text size.

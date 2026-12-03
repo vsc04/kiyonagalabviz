@@ -150,3 +150,40 @@ test_that("whole-figure preset exports match the existing layout interface", {
   expect_message(nice_save(g, p, preset = "slides", custom = c(3, 2)), "Saving")
   expect_match(readLines(g)[2], "width='216.00pt' height='144.00pt'", fixed = TRUE)
 })
+
+test_that("mean point ratios count summaries rather than individual dots", {
+  d <- bar_preset_data
+  p <- plot_means(d, "load", "value", group = "session", show_points = TRUE, mean_line = TRUE)
+  expect_equal(p$theme$aspect.ratio, 3.10 / 4)
+  expect_equal(count_plot_bars(p), 4)
+  expect_equal(count_plot_bars(p + ggplot2::facet_wrap(~session)), 2)
+  expect_equal(plot_means(d, "load", "value", preset = "bars_tall")$theme$aspect.ratio, 6.16 / 2)
+  expect_equal(plot_means(d, "load", "value", preset = "scatter")$theme$aspect.ratio, .92)
+  expect_equal(plot_means(d, "load", "value", aspect_ratio = .4)$theme$aspect.ratio, .4)
+  manual <- plot_means(d, "load", "value", n_bars = 6)
+  expect_equal(manual$theme$aspect.ratio, 3.10 / 6)
+  expect_null(attr(manual, "kiyonaga_bar_preset"))
+  d$load <- factor(d$load, levels = c("easy", "hard", "unused"))
+  d$value[d$load == "hard" & d$session == "two"] <- NA_real_
+  expect_equal(plot_means(d, "load", "value", group = "session")$theme$aspect.ratio, 3.10 / 3)
+  d$load <- droplevels(d$load)
+  p <- plot_means(d, "load", "value", group = "load", subgroup = "session", palette = "blue_yellow_2")
+  expect_equal(p$theme$aspect.ratio, 3.10 / 3)
+})
+
+test_that("mean point exports refresh faceted counts and respect ratio overrides", {
+  skip_if_not_installed("svglite")
+  p <- plot_means(bar_preset_data, "load", "value", group = "session", show_points = TRUE) +
+    ggplot2::facet_wrap(~session)
+  f <- tempfile(fileext = ".svg")
+  on.exit(unlink(f))
+  expect_message(nice_save(f, p), "Saving")
+  expect_true(any(abs(svg_panel_ratios(f) - 3.10 / 2) < .01))
+  expect_message(nice_save(f, p, preset = "bars_tall"), "Saving")
+  expect_true(any(abs(svg_panel_ratios(f) - 6.16 / 2) < .01))
+  expect_message(nice_save(f, p, n_bars = 6), "Saving")
+  expect_true(any(abs(svg_panel_ratios(f) - 3.10 / 6) < .01))
+  p <- p + ggplot2::theme(aspect.ratio = .4)
+  expect_message(nice_save(f, p), "Saving")
+  expect_true(any(abs(svg_panel_ratios(f) - .4) < .01))
+})

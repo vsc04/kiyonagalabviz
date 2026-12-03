@@ -18,8 +18,8 @@ physical dimensions or font sizes. Whole-figure entries have
 }
 \details{
 \itemize{
-\item \code{bars}: normal bars, reference ratio 1.55 for two bars.
-\item \code{bars_tall}: tall bars, reference ratio 3.08 for two bars.
+\item \code{bars}: bars or mean points, reference ratio 1.55 for two positions.
+\item \code{bars_tall}: taller bars or mean points, ratio 3.08 for two positions.
 \item \code{timecourse}: ratio 0.68.
 \item \code{scatter}: ratio 0.92.
 \item \code{distribution}, \code{heatmap}: square panels, ratio 1.
@@ -32,10 +32,10 @@ For bars, \code{aspect_ratio} is the reference height / width ratio for
 \code{reference_bars = 2}. The applied ratio is
 \code{aspect_ratio * reference_bars / n_bars}: normal bars use \code{3.10 / n_bars}
 and tall bars use \code{6.16 / n_bars}. More bars therefore make a shorter
-panel at the same export width. \code{\link[=plot_bars]{plot_bars()}} counts observed x/group
+panel at the same export width. \code{\link[=plot_bars]{plot_bars()}} and \code{\link[=plot_means]{plot_means()}} count observed x/group
 combinations with finite outcomes, rather than observations or unused levels.
 At export, facet panels share the ratio based on the largest number of
-displayed bars in any panel. Supply \code{n_bars} to override automatic counting.
+displayed bars or means in any panel. Supply \code{n_bars} to override counting.
 
 Use a plot-type \code{preset} with \code{\link[=theme_kiyonaga]{theme_kiyonaga()}}, \code{\link[=plot_bars]{plot_bars()}} or
 \code{\link[=plot_timecourse]{plot_timecourse()}}, then select the complete figure size with the \code{layout}

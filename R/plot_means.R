@@ -17,21 +17,27 @@
 #'   dodging. `NULL` chooses `max(0.6, 2 * jitter_width)`, extending beyond the
 #'   individual-dot column with the default jitter. Dodging divides the width
 #'   among the groups at each x. Increase it for a longer marker.
-#' @param preset Panel ratio preset; defaults to `"scatter"`.
+#' @param preset Panel ratio preset; defaults to `"bars"`. Use `"bars_tall"`
+#'   for taller panels. Ratios depend on the number of displayed means.
+#' @param n_bars Optional manual count of mean points for the ratio. By default,
+#'   count observed x/group/subgroup combinations with finite outcomes.
+#'   [nice_save()] refreshes the count after faceting, using the largest panel.
 #' @return A ggplot object. Use [plot_legend()] for a separate legend.
 #' @export
 #' @examples
 #' d <- average_window(simulate_lab_data()$timecourse)
 #' plot_means(d, "load", "pupil", group = "load")
+#' plot_means(d, "load", "pupil", group = "load", preset = "bars_tall")
 #' plot_means(d, "load", "pupil", group = "load", show_points = TRUE,
 #'            point_style = list(size = 1.5), mean_line = TRUE)
 plot_means <- function(data, x, y, group = NULL, error = c("se", "sd", "ci", "none"),
                        show_points = FALSE, palette = "accent", point_size = 1.5,
                        linewidth = 0.5, dodge_width = 0.8, jitter_width = 0.4,
                        seed = 1, point_style = list(), ..., subgroup = NULL,
-                       condition_groups = NULL, preset = "scatter",
+                       condition_groups = NULL, preset = "bars",
                        legend = c("inside", "separate", "none"),
-                       mean_line = FALSE, mean_line_width = NULL, point_preset = "grey_filled") {
+                       mean_line = FALSE, mean_line_width = NULL, point_preset = "grey_filled",
+                       n_bars = NULL) {
   error <- match.arg(error)
   legend <- match.arg(legend)
   if (!is.logical(mean_line) || length(mean_line) != 1L || is.na(mean_line)) {
@@ -61,9 +67,21 @@ plot_means <- function(data, x, y, group = NULL, error = c("se", "sd", "ci", "no
                              position = position, linewidth = linewidth, na.rm = TRUE),
                         plot_colour(grouping)))
   }
+  automatic <- is.null(n_bars)
+  if (automatic) {
+    n_bars <- nrow(unique(data[is.finite(data[[y]]), c(x, group), drop = FALSE]))
+  }
   p <- p + do.call(ggplot2::stat_summary,
                     c(list(fun = mean, geom = "point", position = position,
                            size = point_size, na.rm = TRUE), plot_colour(grouping))) +
-    plot_scales(grouping, palette) + theme_kiyonaga(..., preset = preset)
+    plot_scales(grouping, palette) + theme_kiyonaga(..., preset = preset, n_bars = n_bars)
+  # Count only the summary layer, excluding individual observations and intervals.
+  attr(p, "kiyonaga_mean_layer") <- length(p$layers)
+  if (automatic && !is.null(preset) &&
+      !is.null(get_plot_preset(preset)$reference_bars) &&
+      !"aspect_ratio" %in% names(list(...))) {
+    attr(p, "kiyonaga_bar_preset") <- preset
+    attr(p, "kiyonaga_bar_aspect") <- p$theme$aspect.ratio
+  }
   finish_plot(p, legend)
 }

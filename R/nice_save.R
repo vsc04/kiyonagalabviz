@@ -17,9 +17,9 @@
 #' Plot-type presets in [kiyonaga_plot_presets] set only panel height / width
 #' ratio. The selected whole-figure `layout` determines physical panel size
 #' after accounting for axes, legends, margins and facet spacing. Bar presets
-#' adapt to the number of displayed bars; faceted plots use the largest bar
-#' count per panel. [plot_bars()] ratios are refreshed automatically on export
-#' after faceting, unless the ratio or bar count was explicitly overridden.
+#' adapt to the number of displayed bars or mean points; faceted plots use the
+#' largest count per panel. [plot_bars()] and [plot_means()] ratios are refreshed
+#' on export after faceting, unless the ratio or count was explicitly overridden.
 #' Whole-figure presets can also be passed as `preset`, as an alias for `layout`.
 #' An explicit `layout` takes precedence over a whole-figure `preset`.
 #'
@@ -45,7 +45,8 @@
 #' @param preset Optional ratio or whole-figure name in [kiyonaga_plot_presets].
 #'   A ratio preset changes panel shape without changing text or figure width.
 #' @param n_bars Optional manual bar count for a bar ratio preset. By default,
-#'   infer it from built bar layers, taking the largest count across panels.
+#'   infer it from built bars or the [plot_means()] summary layer, taking the
+#'   largest count across panels.
 #'
 #' @return The file name, invisibly.
 #' @export

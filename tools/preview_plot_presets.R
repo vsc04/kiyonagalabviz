@@ -117,7 +117,7 @@ draw_plot_presets <- function() {
   for (preset in c("bars", "bars_tall")) {
     top <- row_tops[[preset]]
     coefficient <- if (preset == "bars") 3.10 else 6.16
-    comparison_label(sprintf("%s: height / width = %.2f / n_bars", preset, coefficient),
+    comparison_label(sprintf("%s (bars and mean points): height / width = %.2f / n_bars", preset, coefficient),
                        0.25, top, 11, TRUE)
     left <- 0.25
     for (i in 1:3) {

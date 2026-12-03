@@ -8,6 +8,7 @@
 #' @param x Name of the discrete x column. Numeric values are sorted in
 #'   increasing order and displayed at equally spaced positions. Factor levels
 #'   define a custom order; character values use alphabetical order.
+#' @param preset Panel ratio preset; defaults to `"scatter"`.
 #' @param linewidth Width of the connecting lines, uncertainty intervals and
 #'   optional horizontal mean markers.
 #' @details Each mean summarizes input rows at one x/group/subgroup combination.
@@ -53,5 +54,6 @@ plot_connected_means <- function(data, x, y, group = NULL,
   }
   line <- do.call(ggplot2::stat_summary, line_args)
   p$layers <- c(list(line), p$layers)
+  attr(p, "kiyonaga_mean_layer") <- attr(p, "kiyonaga_mean_layer") + 1L
   p
 }
