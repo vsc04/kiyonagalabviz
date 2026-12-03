@@ -7,7 +7,7 @@
 plot_legend(plot)
 }
 \arguments{
-\item{plot}{A ggplot object.}
+\item{plot}{A ggplot object, or a \code{\link[=plot_layout]{plot_layout()}} with collected legends.}
 }
 \value{
 A legend gtable grob, sized to its contents.

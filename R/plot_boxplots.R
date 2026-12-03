@@ -26,7 +26,11 @@ plot_boxplots <- function(data, x, y, group = NULL, show_points = TRUE,
   check_columns(data, c(x, y, group, subgroup), numeric = y)
   grouping <- prepare_plot_groups(data, group, subgroup, palette, condition_groups)
   data <- as_factors(grouping$data, x)
-  p <- ggplot2::ggplot(data, bar_mapping(x, y, grouping$group)) +
+  mapping <- bar_mapping(x, y, grouping$group)
+  # Boxplot statistics need a group per x/condition combination. Let ggplot
+  # infer that interaction from the discrete x and fill aesthetics.
+  mapping$group <- NULL
+  p <- ggplot2::ggplot(data, mapping) +
     ggplot2::geom_boxplot(width = box_width, linewidth = linewidth,
                           position = ggplot2::position_dodge(width = dodge_width),
                           colour = kiyonaga_colors$GREY_DARK,

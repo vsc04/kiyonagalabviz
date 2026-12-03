@@ -2,7 +2,6 @@
 % Please edit documentation in R/plot_distributions.R
 \name{plot_histogram}
 \alias{plot_histogram}
-\alias{plot_density}
 \title{Histograms and density distributions}
 \usage{
 plot_histogram(
@@ -16,21 +15,6 @@ plot_histogram(
   fill_alpha = 0.4,
   linewidth = 0.5,
   adjust = 1,
-  ...,
-  subgroup = NULL,
-  condition_groups = NULL,
-  preset = "distribution",
-  legend = c("inside", "separate", "none")
-)
-
-plot_density(
-  data,
-  x,
-  group = NULL,
-  palette = "accent",
-  adjust = 1,
-  fill_alpha = 0.2,
-  linewidth = 0.6,
   ...,
   subgroup = NULL,
   condition_groups = NULL,

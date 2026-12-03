@@ -19,7 +19,8 @@ nice_save(
 \arguments{
 \item{filename}{File name ending in \code{.pdf}, \code{.png}, \code{.tiff}, \code{.svg}, \code{.eps}, ...}
 
-\item{plot}{A ggplot object, or a legend grob from \code{\link[=plot_legend]{plot_legend()}}. Legends
+\item{plot}{A ggplot object, a fixed-panel gtable from \code{\link[=plot_layout]{plot_layout()}}, or a
+legend grob from \code{\link[=plot_legend]{plot_legend()}}. Layouts and legends
 use their intrinsic dimensions unless \code{custom} is supplied; \code{layout} is
 ignored. Set their font size on the source plot before extraction.
 Defaults to the last plot.}

@@ -19,12 +19,24 @@
 #' @details Without `subject`, uncertainty summarizes input rows at each x.
 #'   Rolling windows overlap, and ribbons are pointwise descriptive intervals.
 #'   They are not simultaneous confidence bands or a time-series model.
+#'
+#'   Add [ggplot2::facet_grid()] to compare conditions in a single row, single
+#'   column or row-by-column grid. With `scales = "free"`, panels share x ranges
+#'   within columns and y ranges within rows; `axes = "margins"` draws only the
+#'   outer axes. Column strips appear at the top and row strips at the right.
+#'   Use `scales = "fixed"` to share both ranges across the whole grid.
+#'   Rolling summaries are computed separately within each facet, subject and
+#'   group, without pooling different facet conditions.
 #' @return A ggplot object. Use [plot_legend()] for a separate legend.
 #' @export
 #' @examples
 #' d <- simulate_lab_data(n_subjects = 6)$timecourse
 #' plot_lines(d, "time", "pupil", subject = "subject", group = "load",
 #'            rolling_window = 0.1)
+#' # One column, with load labels on the right and one shared x axis.
+#' plot_lines(d, "time", "pupil", subject = "subject", rolling_window = 0.1) +
+#'   ggplot2::facet_grid(rows = ggplot2::vars(load), scales = "free_y",
+#'                       axes = "margins")
 plot_lines <- function(data, x, y, group = NULL, subject = NULL,
                        rolling_window = NULL, error = c("se", "sd", "ci", "none"),
                        palette = "accent", ribbon_alpha = 0.4, linewidth = 0.6, ...,

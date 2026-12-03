@@ -85,9 +85,21 @@ retaining equal subject weights at each x. Edge windows use available data.
 Without \code{subject}, uncertainty summarizes input rows at each x.
 Rolling windows overlap, and ribbons are pointwise descriptive intervals.
 They are not simultaneous confidence bands or a time-series model.
+
+Add \code{\link[ggplot2:facet_grid]{ggplot2::facet_grid()}} to compare conditions in a single row, single
+column or row-by-column grid. With \code{scales = "free"}, panels share x ranges
+within columns and y ranges within rows; \code{axes = "margins"} draws only the
+outer axes. Column strips appear at the top and row strips at the right.
+Use \code{scales = "fixed"} to share both ranges across the whole grid.
+Rolling summaries are computed separately within each facet, subject and
+group, without pooling different facet conditions.
 }
 \examples{
 d <- simulate_lab_data(n_subjects = 6)$timecourse
 plot_lines(d, "time", "pupil", subject = "subject", group = "load",
            rolling_window = 0.1)
+# One column, with load labels on the right and one shared x axis.
+plot_lines(d, "time", "pupil", subject = "subject", rolling_window = 0.1) +
+  ggplot2::facet_grid(rows = ggplot2::vars(load), scales = "free_y",
+                      axes = "margins")
 }

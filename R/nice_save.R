@@ -28,7 +28,8 @@
 #' requires the svglite package.
 #'
 #' @param filename File name ending in `.pdf`, `.png`, `.tiff`, `.svg`, `.eps`, ...
-#' @param plot A ggplot object, or a legend grob from [plot_legend()]. Legends
+#' @param plot A ggplot object, a fixed-panel gtable from [plot_layout()], or a
+#'   legend grob from [plot_legend()]. Layouts and legends
 #'   use their intrinsic dimensions unless `custom` is supplied; `layout` is
 #'   ignored. Set their font size on the source plot before extraction.
 #'   Defaults to the last plot.
@@ -65,7 +66,7 @@ nice_save <- function(filename, plot = ggplot2::last_plot(),
                       preset = NULL, n_bars = NULL) {
   if (inherits(plot, "grob")) {
     if (!is.null(font_size) || !is.null(preset)) {
-      stop("Set legend fonts and presets on the source plot before extraction.", call. = FALSE)
+      stop("Set fonts and presets on the source plots before assembly or legend extraction.", call. = FALSE)
     }
     dims <- if (is.null(custom)) {
       c(sum(grid::convertWidth(plot$widths, "in", valueOnly = TRUE)),
@@ -73,6 +74,13 @@ nice_save <- function(filename, plot = ggplot2::last_plot(),
     } else custom
     if (!is.numeric(dims) || length(dims) != 2 || any(!is.finite(dims)) || any(dims <= 0)) {
       stop("Legend dimensions must be positive; supply `custom = c(width, height)`.", call. = FALSE)
+    }
+    if (isTRUE(attr(plot, "kiyonaga_fixed_panels")) && !is.null(custom)) {
+      intrinsic <- c(sum(grid::convertWidth(plot$widths, "in", valueOnly = TRUE)),
+                     sum(grid::convertHeight(plot$heights, "in", valueOnly = TRUE)))
+      if (any(dims + 1e-8 < intrinsic)) {
+        stop("`custom` cannot shrink a fixed-panel layout; change its panel dimensions instead.", call. = FALSE)
+      }
     }
     do.call(ggplot2::ggsave,
             c(list(filename = filename, plot = plot, width = dims[1],
