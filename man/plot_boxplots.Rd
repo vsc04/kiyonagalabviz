@@ -20,9 +20,10 @@ plot_boxplots(
   ...,
   subgroup = NULL,
   condition_groups = NULL,
-  preset = "distribution",
+  preset = "bars",
   legend = c("inside", "separate", "none"),
-  point_preset = "grey_filled"
+  point_preset = "grey_filled",
+  n_bars = NULL
 )
 }
 \arguments{
@@ -73,7 +74,8 @@ supplied as \code{group}, with levels in primary-then-shade order. With
 \code{subgroup}, this count is inferred and any supplied value must match it.
 See \link{kiyonaga_palette_groups}.}
 
-\item{preset}{Panel ratio preset; defaults to \code{"distribution"}.}
+\item{preset}{Panel ratio preset; defaults to \code{"bars"}. Use \code{"bars_tall"}
+for taller panels. Ratios depend on the number of displayed boxes.}
 
 \item{legend}{\code{"inside"} keeps the legend in the plot (at the theme's
 position); \code{"separate"} hides it for export with \code{\link[=plot_legend]{plot_legend()}}; \code{"none"}
@@ -83,6 +85,10 @@ hides it. Separate export does not write a file until \code{\link[=nice_save]{ni
 \code{"charite"}, \code{"grey_filled"} (default), \code{"colour_outlined"}, \code{"grey_small"},
 \code{"colour_filled"} or \code{"colour_small"}.
 \code{"charite"} selects the original white-filled dot style.}
+
+\item{n_bars}{Optional manual box count for the ratio. By default, count
+observed x/group/subgroup combinations with finite outcomes. \code{\link[=nice_save]{nice_save()}}
+refreshes the count after faceting, using the largest panel.}
 }
 \value{
 A ggplot object. Use \code{\link[=plot_legend]{plot_legend()}} for a separate legend.

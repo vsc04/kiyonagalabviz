@@ -28,7 +28,7 @@
 <g clip-path='url(#cpMC4wMHw2MTIuMDB8MC4wMHwxODY2LjUz)'>
 <text x='18.00' y='26.61' style='font-size: 14.00px; font-weight: bold;fill: #262626; font-family: "Arial";' textLength='237.16px' lengthAdjust='spacingAndGlyphs'>Plot ratios and whole-figure layouts</text>
 <text x='18.00' y='46.07' style='font-size: 8.00px;fill: #595959; font-family: "Arial";' textLength='283.20px' lengthAdjust='spacingAndGlyphs'>Plot types set shape only. Whole-figure layouts set export size and font defaults.</text>
-<text x='18.00' y='75.94' style='font-size: 11.00px; font-weight: bold;fill: #262626; font-family: "Arial";' textLength='304.27px' lengthAdjust='spacingAndGlyphs'>bars (bars and mean points): height / width = 3.10 / n_bars</text>
+<text x='18.00' y='75.94' style='font-size: 11.00px; font-weight: bold;fill: #262626; font-family: "Arial";' textLength='322.64px' lengthAdjust='spacingAndGlyphs'>bars (bars, mean points, boxes): height / width = 3.10 / n_bars</text>
 <text x='18.00' y='104.02' style='font-size: 9.00px; font-weight: bold;fill: #262626; font-family: "Arial";' textLength='78.52px' lengthAdjust='spacingAndGlyphs'>2 bars | ratio 1.550</text>
 <text x='18.00' y='117.53' style='font-size: 6.50px;fill: #595959; font-family: "Arial";' textLength='89.45px' lengthAdjust='spacingAndGlyphs'>Panel height 1.25 in | base 8 pt</text>
 </g>
@@ -255,7 +255,7 @@
 <text x='518.55' y='231.45' text-anchor='middle' style='font-size: 6.80px;fill: #595959; font-family: "Arial";' textLength='3.78px' lengthAdjust='spacingAndGlyphs'>6</text>
 <text x='448.31' y='242.87' text-anchor='middle' style='font-size: 8.00px; font-weight: bold;fill: #262626; font-family: "Arial";' textLength='37.34px' lengthAdjust='spacingAndGlyphs'>Condition</text>
 <text transform='translate(338.85,178.59) rotate(-90)' text-anchor='middle' style='font-size: 8.00px;fill: #262626; font-family: "Arial";' textLength='19.89px' lengthAdjust='spacingAndGlyphs'>Value</text>
-<text x='18.00' y='277.75' style='font-size: 11.00px; font-weight: bold;fill: #262626; font-family: "Arial";' textLength='326.30px' lengthAdjust='spacingAndGlyphs'>bars_tall (bars and mean points): height / width = 6.16 / n_bars</text>
+<text x='18.00' y='277.75' style='font-size: 11.00px; font-weight: bold;fill: #262626; font-family: "Arial";' textLength='344.67px' lengthAdjust='spacingAndGlyphs'>bars_tall (bars, mean points, boxes): height / width = 6.16 / n_bars</text>
 <text x='18.00' y='305.84' style='font-size: 9.00px; font-weight: bold;fill: #262626; font-family: "Arial";' textLength='78.52px' lengthAdjust='spacingAndGlyphs'>2 bars | ratio 3.080</text>
 <text x='18.00' y='319.34' style='font-size: 6.50px;fill: #595959; font-family: "Arial";' textLength='89.45px' lengthAdjust='spacingAndGlyphs'>Panel height 1.25 in | base 8 pt</text>
 </g>

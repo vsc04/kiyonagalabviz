@@ -66,7 +66,7 @@ into a gtable with fixed physical panel sizes.
 | `plot_bars()` | Mean bars, error bars and individual dots | `bars` |
 | `plot_means()` | Mean points, error bars; optional dots and `mean_line` | `bars` |
 | `plot_connected_means()` | Mean points and error bars connected across discrete x values per group/subgroup | `scatter` |
-| `plot_boxplots()` | Median, IQR, 1.5 IQR whiskers and individual dots | `distribution` |
+| `plot_boxplots()` | Median, IQR, 1.5 IQR whiskers and individual dots | `bars` |
 | `plot_paired()` | Each subject's means connected across conditions | `scatter` |
 | `plot_scatter()` | One point per row; optional linear fit per group (`fit = TRUE`) | `scatter` |
 | `plot_predictions()` | Fitted lines with confidence bands and binned means | `scatter` |
@@ -323,8 +323,8 @@ control row and column order. Facet sharing is independent of `plot_layout()`'s
 
 | `preset` | Panel height / width |
 |---|---|
-| `bars` | 3.10 / number of bars or mean points |
-| `bars_tall` | 6.16 / number of bars or mean points |
+| `bars` | 3.10 / number of bars, mean points or boxes |
+| `bars_tall` | 6.16 / number of bars, mean points or boxes |
 | `timecourse` | 0.68 |
 | `scatter` | 0.92 |
 | `distribution`, `heatmap` | 1 |
@@ -337,9 +337,9 @@ control row and column order. Facet sharing is independent of `plot_layout()`'s
 | `"tiny"` | 1.0 wide | 6 pt |
 | `"slides"` | 4.4 high | 14 pt |
 
-`plot_means()` uses `preset = "bars"` by default; choose `"bars_tall"` for a taller
-panel. Count means across x/group/subgroup combinations, excluding individual
-dots. `nice_save()` uses the largest count per facet panel; `n_bars` overrides it.
+`plot_means()` and `plot_boxplots()` use `preset = "bars"` by default; choose
+`"bars_tall"` for a taller panel. Count means or boxes across x/group/subgroup
+combinations, excluding individual dots. `nice_save()` uses the largest count per facet panel; `n_bars` overrides it.
 
 - The other dimension follows from the panel ratio.
 - Tick and legend labels are 85% of the base text size.

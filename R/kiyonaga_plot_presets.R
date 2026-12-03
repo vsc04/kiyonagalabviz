@@ -5,8 +5,8 @@
 #' physical dimensions or font sizes. Whole-figure entries have
 #' `size_type = "figure"` and specify export dimensions and base text sizes.
 #'
-#' - `bars`: bars or mean points, reference ratio 1.55 for two positions.
-#' - `bars_tall`: taller bars or mean points, ratio 3.08 for two positions.
+#' - `bars`: bars, mean points or boxes, reference ratio 1.55 for two positions.
+#' - `bars_tall`: taller bars, mean points or boxes, ratio 3.08 for two positions.
 #' - `timecourse`: ratio 0.68.
 #' - `scatter`: ratio 0.92.
 #' - `distribution`, `heatmap`: square panels, ratio 1.
@@ -19,10 +19,10 @@
 #' `reference_bars = 2`. The applied ratio is
 #' `aspect_ratio * reference_bars / n_bars`: normal bars use `3.10 / n_bars`
 #' and tall bars use `6.16 / n_bars`. More bars therefore make a shorter
-#' panel at the same export width. [plot_bars()] and [plot_means()] count observed x/group
+#' panel at the same export width. [plot_bars()], [plot_means()] and [plot_boxplots()] count observed x/group
 #' combinations with finite outcomes, rather than observations or unused levels.
 #' At export, facet panels share the ratio based on the largest number of
-#' displayed bars or means in any panel. Supply `n_bars` to override counting.
+#' displayed bars, means or boxes in any panel. Supply `n_bars` to override counting.
 #'
 #' Use a plot-type `preset` with [theme_kiyonaga()], [plot_bars()] or
 #' [plot_timecourse()], then select the complete figure size with the `layout`
@@ -83,18 +83,20 @@ preset_aspect_ratio <- function(settings, n_bars = 2) {
   ratio * settings$reference_bars / n_bars
 }
 
-#' Count bars or summary mean positions per panel
+#' Count bars, boxes or summary mean positions per panel
 #' @noRd
 count_plot_bars <- function(plot) {
   built <- ggplot2::ggplot_build(plot)
   layers <- which(vapply(plot$layers, function(layer) {
-    inherits(layer$geom, "GeomBar") || inherits(layer$geom, "GeomCol")
+    inherits(layer$geom, "GeomBar") || inherits(layer$geom, "GeomCol") ||
+      inherits(layer$geom, "GeomBoxplot")
   }, logical(1)))
   if (!length(layers)) layers <- attr(plot, "kiyonaga_mean_layer")
   positions <- lapply(layers, function(i) {
     d <- built$data[[i]]
-    if (!all(c("PANEL", "x", "y") %in% names(d))) return(NULL)
-    d[is.finite(d$x) & is.finite(d$y), c("PANEL", "x"), drop = FALSE]
+    outcome <- if ("y" %in% names(d)) "y" else "middle"
+    if (!all(c("PANEL", "x", outcome) %in% names(d))) return(NULL)
+    d[is.finite(d$x) & is.finite(d[[outcome]]), c("PANEL", "x"), drop = FALSE]
   })
   positions <- unique(do.call(rbind, positions))
   if (is.null(positions) || !nrow(positions)) {
